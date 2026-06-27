@@ -1,55 +1,61 @@
-import { NextResponse } from "next/server"
+import { Resend } from 'resend'
+import { NextRequest, NextResponse } from 'next/server'
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { name, email, phone, service, message } = body
+    // Check if API key is available
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: 'Email service not configured. Please set RESEND_API_KEY.' },
+        { status: 503 }
+      )
+    }
+
+    const resend = new Resend(process.env.RESEND_API_KEY)
+
+    const { name, email, phone, service, message } = await request.json()
 
     // Validate required fields
     if (!name || !email || !message) {
       return NextResponse.json(
-        { error: "Name, email, and message are required" },
+        { error: 'Missing required fields' },
         { status: 400 }
       )
     }
 
-    // Send email using Web3Forms (free service)
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        access_key: process.env.WEB3FORMS_ACCESS_KEY,
-        name,
-        email,
-        phone: phone || "Not provided",
-        service: service || "Not specified",
-        message,
-        subject: `New Contact Form Submission from ${name}`,
-        from_name: "Mandeep Singh Portfolio",
-      }),
+    // Send email via Resend
+    const result = await resend.emails.send({
+      from: 'noreply@mandeepsingh.com',
+      to: 'dmmandeepsingh@gmail.com',
+      replyTo: email,
+      subject: `New Contact Form Submission from ${name}`,
+      html: `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
+        <p><strong>Service Interested In:</strong> ${service}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message.replace(/\n/g, '<br>')}</p>
+      `,
     })
 
-    const data = await response.json()
-
-    if (!data.success) {
-      console.error("Web3Forms error:", data)
+    if (result.error) {
+      console.error('Resend error:', result.error)
       return NextResponse.json(
-        { error: "Failed to send message" },
+        { error: 'Failed to send email' },
         { status: 500 }
       )
     }
 
     return NextResponse.json(
-      { success: true, message: "Message sent successfully" },
+      { message: 'Email sent successfully', id: result.data?.id },
       { status: 200 }
     )
   } catch (error) {
-    console.error("Contact form error:", error)
+    console.error('Contact API error:', error)
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: 'Internal server error' },
       { status: 500 }
     )
   }

@@ -1,35 +1,47 @@
-import type { Metadata, Viewport } from 'next'
-import { Inter, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: '--font-inter'
-})
-
-const geistMono = Geist_Mono({ 
-  subsets: ["latin"],
-  variable: '--font-mono'
+const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 })
 
 export const metadata: Metadata = {
-  title: 'Mandeep Singh | Digital Marketing & Performance Marketing Expert',
-  description: 'Professional digital marketing services including SEO, performance marketing, ORM, Google Ads, Meta Ads, and freelancing solutions. Helping brands grow with data-driven strategies.',
-  keywords: 'Digital Marketing Expert, SEO Services, Performance Marketing, Google Ads Expert, Meta Ads Specialist, ORM Services, Freelance Digital Marketer, Lead Generation, PPC Management',
+  title: {
+    template: '%s | Mandeep Singh - AI-Assisted SEO & Digital Marketing',
+    default: 'Mandeep Singh - AI-Assisted SEO & Digital Marketing Expert',
+  },
+  description:
+    'Premium AI-assisted SEO and digital marketing services. Specialized in on-page SEO, off-page SEO, technical SEO, keyword research, and performance marketing.',
+  keywords: [
+    'AI-assisted SEO',
+    'digital marketing',
+    'on-page SEO',
+    'off-page SEO',
+    'technical SEO',
+    'keyword research',
+    'content marketing',
+    'email marketing',
+  ],
   authors: [{ name: 'Mandeep Singh' }],
   creator: 'Mandeep Singh',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Mandeep Singh | Digital Marketing & Performance Marketing Expert',
-    description: 'Professional digital marketing services including SEO, performance marketing, ORM, Google Ads, Meta Ads, and freelancing solutions.',
-    siteName: 'Mandeep Singh - Digital Marketing Expert',
+    url: 'https://mandeepsingh.com',
+    title: 'Mandeep Singh - AI-Assisted SEO & Digital Marketing Expert',
+    description:
+      'Premium AI-assisted SEO and digital marketing services. Specialized in on-page SEO, off-page SEO, technical SEO, keyword research, and performance marketing.',
+    siteName: 'Mandeep Singh - SEO & Digital Marketing',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mandeep Singh | Digital Marketing & Performance Marketing Expert',
-    description: 'Professional digital marketing services including SEO, performance marketing, ORM, Google Ads, Meta Ads, and freelancing solutions.',
+    title: 'Mandeep Singh - AI-Assisted SEO & Digital Marketing Expert',
+    description:
+      'Premium AI-assisted SEO and digital marketing services. Specialized in on-page SEO, off-page SEO, technical SEO, keyword research, and performance marketing.',
   },
   robots: {
     index: true,
@@ -42,16 +54,31 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  icons: {
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/icon.svg',
+        type: 'image/svg+xml',
+      },
+    ],
+    apple: '/apple-icon.png',
+  },
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#09090F',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
+  maximumScale: 1,
 }
 
 export default function RootLayout({
@@ -60,8 +87,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark bg-background">
-      <body className={`${inter.variable} ${geistMono.variable} font-sans antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
