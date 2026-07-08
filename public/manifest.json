@@ -1,0 +1,32 @@
+{
+  "name": "Mandeep Singh - AI-Assisted SEO & Digital Marketing",
+  "short_name": "Mandeep Singh",
+  "description": "Premium AI-assisted SEO and digital marketing services. Specialized in on-page SEO, off-page SEO, technical SEO, keyword research, email marketing, and performance marketing.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09090F",
+  "theme_color": "#7C3AED",
+  "categories": ["business", "productivity"],
+  "screenshots": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon-light-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-dark-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}
